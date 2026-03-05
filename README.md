@@ -1,4 +1,6 @@
 # 🚀 Task Manager – Dockerized Microservices Architecture
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/134becf9-e0eb-4544-933e-166d2a1b401e" />
+
 
 A production-style Dockerized Task Manager API built using:
 
