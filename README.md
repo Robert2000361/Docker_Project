@@ -1,25 +1,17 @@
+
 # 🚀 Task Manager – Dockerized Microservices Architecture
-<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/134becf9-e0eb-4544-933e-166d2a1b401e" />
 
+<img width="1024" height="1536" alt="Architecture Diagram" src="https://github.com/user-attachments/assets/134becf9-e0eb-4544-933e-166d2a1b401e" />
 
-A production-style Dockerized Task Manager API built using:
+A **production-style Dockerized Task Manager API** built using a modern containerized backend architecture.
 
-Flask
+The project demonstrates how to build a **scalable backend system using Docker**, including reverse proxy, load balancing, caching, health checks, and HTTPS.
 
-PostgreSQL
+---
 
-Redis
+# 🏗 Architecture Overview
 
-Nginx (Reverse Proxy + Load Balancer)
-
-Docker Compose
-
-The project demonstrates how to build a scalable containerized backend system with load balancing, caching, health checks, and HTTPS.
-
-🏗 Architecture Overview
-
-The application is composed of multiple services running inside a Docker environment.
-
+```
                 Internet / Browser
                         │
                         │ HTTPS (8443)
@@ -42,78 +34,85 @@ The application is composed of multiple services running inside a Docker environ
         │ PostgreSQL│        │   Redis   │
         │ Database  │        │   Cache   │
         └───────────┘        └───────────┘
-✨ Features
+```
 
-🔁 Load Balancing between multiple Flask instances
+---
 
-🔒 HTTPS enabled using self-signed SSL
+# ✨ Features
 
-🧠 Redis caching layer
+- 🔁 Load Balancing between multiple Flask instances
+- 🔒 HTTPS enabled using self‑signed SSL
+- 🧠 Redis caching layer
+- 🗄 PostgreSQL persistent database
+- ❤️ Container Health Checks
+- 🐳 Multi‑stage Docker builds
+- 🔐 Non‑root container security
+- 📦 Environment‑based configuration
+- 🌐 Reverse Proxy using Nginx
 
-🗄 PostgreSQL persistent database
+---
 
-❤️ Container Health Checks
+# 📂 Project Structure
 
-🐳 Multi-stage Docker builds
-
-🔐 Non-root container security
-
-📦 Environment-based configuration
-
-🌐 Reverse Proxy using Nginx
-
-📂 Project Structure
+```
 Docker_Project
 │
 ├── conf/
 │   └── nginx.conf
-│
 ├── ssl/
 │   ├── generate_ssl.sh
 │   └── certs/
-│
 ├── static/
 │   └── style.css
-│
 ├── flask_app.py
 ├── requirements.txt
 ├── init.sql
-│
 ├── Dockerfile
 ├── docker-compose.yml
-│
 ├── .env
 ├── .env.example
 ├── .dockerignore
-│
 └── README.md
-⚙️ Technologies Used
-Technology	Purpose
-Flask	Web API
-Gunicorn	WSGI Production Server
-PostgreSQL	Primary Database
-Redis	Cache Layer
-Nginx	Reverse Proxy & Load Balancer
-Docker	Containerization
-Docker Compose	Multi-container orchestration
-⚡ Prerequisites
+```
+
+---
+
+# ⚙️ Technologies Used
+
+| Technology | Purpose |
+|-----------|--------|
+| Flask | Web API |
+| Gunicorn | WSGI Production Server |
+| PostgreSQL | Primary Database |
+| Redis | Cache Layer |
+| Nginx | Reverse Proxy & Load Balancer |
+| Docker | Containerization |
+| Docker Compose | Multi‑container orchestration |
+
+---
+
+# ⚡ Prerequisites
 
 Before running the project ensure you have:
 
-Docker
-Docker Compose
-Git
+- Docker
+- Docker Compose
+- Git
 
 Check installation:
 
+```bash
 docker --version
 docker compose version
-🔧 Environment Configuration
+```
 
-The project uses an .env file.
+---
 
-Example:
+# 🔧 Environment Configuration
 
+Example `.env` file:
+
+```env
 POSTGRES_DB=taskmanager
 POSTGRES_USER=taskuser
 POSTGRES_PASSWORD=TaskSecret2024!
@@ -122,138 +121,336 @@ SECRET_KEY=task-manager-secret-key
 
 NGINX_HTTP=8081
 NGINX_HTTPS=8443
-🔐 Generate SSL Certificates
+```
 
-Run the following command:
+---
 
+# 🔐 Generate SSL Certificates
+
+```bash
 cd ssl
 ./generate_ssl.sh
+```
 
 This generates:
 
+```
 server.crt
 server.key
-🐳 Running the Application
+```
 
-Build and start all containers:
+---
 
+# 🐳 Running the Application
+
+```bash
 docker compose up -d --build
+```
 
 Verify services:
 
+```bash
 docker compose ps
+```
 
-Expected services:
+Expected containers:
 
+```
 nginx
 flask1
 flask2
 postgres
 redis
-🌐 Accessing the Application
+```
 
-Open your browser:
+---
 
+# 🌐 Accessing the Application
+
+Open:
+
+```
 https://localhost:8443
+```
 
-You will see a browser warning because the certificate is self-signed.
+Because the SSL certificate is self‑signed your browser will show a warning.
 
-Click:
+Select:
 
+```
 Advanced → Proceed
-🧪 API Testing
-Health Check
-GET /api/health
+```
 
-Example:
+---
 
+# 🧪 API Testing
+
+Health check:
+
+```bash
 curl -k https://localhost:8443/api/health
+```
 
-Response:
+Example response:
 
+```json
 {
   "status": "healthy",
   "db": true,
   "redis": true,
   "worker": "flask1"
 }
-🔁 Load Balancing Test
+```
 
-Run multiple requests:
+---
 
+# 🔁 Load Balancing Test
+
+```bash
 for i in {1..5}; do
 curl -k https://localhost:8443/api/health
 echo
 done
+```
 
-You should see responses alternating between:
+Expected result alternates between:
 
+```
 flask1
 flask2
-📝 Create Task
-curl -k -X POST https://localhost:8443/api/tasks \
--H "Content-Type: application/json" \
--d '{"title":"Learn Docker","priority":"high"}'
-📋 List Tasks
-GET /api/tasks
+```
+
+---
+
+# 📝 Create Task
+
+```bash
+curl -k -X POST https://localhost:8443/api/tasks -H "Content-Type: application/json" -d '{"title":"Learn Docker","priority":"high"}'
+```
+
+---
+
+# 📋 List Tasks
+
+```bash
 curl -k https://localhost:8443/api/tasks
-❤️ Health Checks
+```
 
-Each container includes health checks.
+---
 
-Example:
+# ❤️ Health Checks
 
+```bash
 curl http://localhost:8000/api/health
+```
 
 Docker automatically monitors container health.
 
-🔍 Troubleshooting
-Check running containers
+---
+
+# 🛠 Advanced Command Reference
+
+## Docker Container Management
+
+```bash
+docker ps
+```
+
+```bash
+docker ps -a
+```
+
+```bash
+docker stop $(docker ps -q)
+```
+
+```bash
+docker container prune
+```
+
+---
+
+# ⚙ Docker Compose Commands
+
+```bash
+docker compose up -d
+```
+
+```bash
+docker compose up -d --build
+```
+
+```bash
+docker compose down
+```
+
+```bash
+docker compose restart nginx
+```
+
+```bash
 docker compose ps
-View logs
+```
+
+---
+
+# 📜 Viewing Logs
+
+```bash
 docker compose logs
-Check specific service
+```
+
+```bash
+docker compose logs -f
+```
+
+```bash
 docker compose logs nginx
-Check ports
+```
+
+```bash
+docker compose logs flask1
+docker compose logs flask2
+```
+
+---
+
+# 🌐 Docker Network Debugging
+
+```bash
+docker network ls
+```
+
+```bash
+docker network inspect docker_project_default
+```
+
+```bash
+docker compose exec flask1 ping postgres
+```
+
+---
+
+# 💾 Docker Volume Management
+
+```bash
+docker volume ls
+```
+
+```bash
+docker volume inspect pgdata
+```
+
+```bash
+docker volume prune
+```
+
+---
+
+# 📊 Container Monitoring
+
+```bash
+docker stats
+```
+
+---
+
+# 🚦 Stress Testing
+
+```bash
+for i in {1..20}; do
+curl -sk https://localhost:8443/api/health
+echo
+done
+```
+
+Advanced load test:
+
+```bash
+sudo apt install apache2-utils
+```
+
+```bash
+ab -n 1000 -c 50 https://localhost:8443/api/health
+```
+
+---
+
+# ⚡ Linux Process Management
+
+```bash
+cat /dev/zero > /dev/null &
+```
+
+```bash
+ps -fp 15425
+```
+
+```bash
+ps -fp 15425 > process_info.txt
+```
+
+```bash
+sudo renice 12 -p 15425
+```
+
+```bash
+echo "=== Niceness Verification ===" >> process_info.txt
+ps -o pid,ni,cmd -p 15425 >> process_info.txt
+```
+
+---
+
+# 🔍 Troubleshooting
+
+```bash
+docker compose ps
+```
+
+```bash
+docker compose logs
+```
+
+```bash
+docker compose logs nginx
+```
+
+```bash
 sudo ss -ltnp
-🧠 Learning Outcomes
+```
+
+---
+
+# 🧠 Learning Outcomes
 
 This project demonstrates:
 
-Docker multi-container architecture
+- Docker multi‑container architecture
+- Reverse proxy design
+- Load balancing concepts
+- Secure container configuration
+- Environment‑based deployment
+- Microservices orchestration
 
-Reverse proxy design
+---
 
-Load balancing concepts
+# 🚀 Future Improvements
 
-Secure container configuration
+- Kubernetes deployment
+- CI/CD pipeline
+- Docker Hub publishing
+- Prometheus monitoring
+- ELK stack logging
+- Horizontal scaling
 
-Environment-based deployment
+---
 
-Microservices orchestration
+# 📜 License
 
-🚀 Future Improvements
+This project is for **educational and DevOps learning purposes**.
 
-Potential enhancements:
+---
 
-Kubernetes deployment
+# 👨‍💻 Author
 
-CI/CD pipeline
-
-Docker Hub image publishing
-
-Monitoring with Prometheus
-
-Logging with ELK stack
-
-Rate limiting improvements
-
-Horizontal scaling
-
-📜 License
-
-This project is for educational and DevOps learning purposes.
-
-👨‍💻 Author
-
-Developed as part of Docker & DevOps hands-on learning.
+Developed as part of **Docker & DevOps hands‑on learning**.
