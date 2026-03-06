@@ -1,5 +1,7 @@
 .env
 .env.example
 ssl/
+ssl/certs/server.crt
+ssl/certs/server.key
 __pycache__/
 *.pyc
